@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+{% block tabletitle %} New Trip {% endblock %}
+{% block pagetitle %} <h2>Trips</h2> {% endblock %}
+
+{% block body %}
+
+    {{ include('trip/_form.html.twig') }}
+
+    <a href="{{ path('app_trip_index') }}" class="btn btn-primary">back to list</a>
+{% endblock %}
