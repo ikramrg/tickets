@@ -75,10 +75,9 @@ class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
         if (!$this->csrfTokenManager->isTokenValid($token)) {
             throw new InvalidCsrfTokenException();
         }
-
-        if (!$user->isVerified()) {
+        /*if (!$user->isVerified()) {
             throw new CustomUserMessageAuthenticationException('Votre compte n’est pas vérifié.');
-        }
+        }*/
         $decryptedPassword = $this->passwordHasher->decrypt($user->getPassword());
         return $credentials['password'] === $decryptedPassword;
     }

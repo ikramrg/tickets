@@ -140,7 +140,7 @@ class UserController extends AbstractController
         return $this->redirectToRoute('app_homepage');
     }
 
-    #[Route('/login', name: 'app_login')]
+    #[Route(path: ['/login', '/'], name: 'app_login')]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
         $error = $authenticationUtils->getLastAuthenticationError();
