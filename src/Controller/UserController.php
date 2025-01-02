@@ -22,6 +22,7 @@ use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Security\Core\Security;
 use Symfony\Component\HttpFoundation\IpUtils;
+use App\Security\PasswordHasher;
 
 class UserController extends AbstractController
 {
@@ -43,18 +44,20 @@ class UserController extends AbstractController
     }
 
     #[Route('/edit-profile', name: 'app_edit_profile')]
-    public function editProfile(Request $request, UserPasswordHasherInterface $userPasswordHasher, User $user,UserRepository $userRepository): Response
+    public function editProfile(Request $request, PasswordHasher $passwordHasher, User $user, EntityManagerInterface $entityManager): Response
     {
         $userinfo =  $this->getUser();
         dump($userinfo);
+        $decryptedPassword = $passwordHasher->decrypt($userinfo->getPassword());
         $form = $this->createForm(ProfileEditType::class, $userinfo);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $password = $form->get('password')->getData();
-            if (empty($password)) {
-                $user->setPassword($userinfo->getPassword());
+            if ($password !== $decryptedPassword) {
+                $encryptedPassword = $passwordHasher->encrypt($password);
+                $userinfo->setPassword($encryptedPassword);
             } else {
-                $userPasswordHasher->hashPassword($user, $password);
+                $userinfo->setPassword($userinfo->getPassword());
             }
             $imageFile = $form['image']->getData();
             if ($imageFile) {
@@ -69,19 +72,19 @@ class UserController extends AbstractController
                 }
             }
             $this->addFlash('success', 'Profile updated successfully');
-            $entityManager = $this->getDoctrine()->getManager();
             $entityManager->flush();
-            dump($imageFile);
             return $this->redirectToRoute('app_profile');
         }
         return $this->render('user/profileEdit.html.twig', [
             'userinfo' => $userinfo,
+            'decryptedPassword' => $decryptedPassword,
             'form' => $form->createView()
         ]);
     }
 
+
     #[Route('/register', name: 'app_register')]
-    public function register(Request $request, UserPasswordHasherInterface $userPasswordHasher, LoginFormAuthenticator $authenticator, EntityManagerInterface $entityManager): Response
+    public function register(Request $request, PasswordHasher $passwordHasher, EntityManagerInterface $entityManager): Response
     {
         $user = new User();
         $form = $this->createForm(RegisterType::class, $user);
@@ -95,11 +98,10 @@ class UserController extends AbstractController
             } else {
                 $user->setImage("default.png");
             }
-            $user->setPassword($userPasswordHasher->hashPassword($user, $form->get('password')->getData()));
-            /*$plainPassword = $form->get('password')->getData();
-            $hashedPassword = hash('sha256', $plainPassword);
-            $user->setPassword($hashedPassword);*/
-            $user->setRoles(array("ROLE_USER"));
+            $plainPassword = $form->get('password')->getData();
+            $encryptedPassword = $passwordHasher->hash($plainPassword);
+            $user->setPassword($encryptedPassword);
+            $user->setRoles(['ROLE_USER']);
             $user->setCreatedAt(new \DateTimeImmutable());
             $entityManager->persist($user);
             $entityManager->flush();
@@ -113,10 +115,12 @@ class UserController extends AbstractController
                     ->htmlTemplate('security/register-done.html.twig')
             );
             return $this->redirectToRoute('app_login');
-            //return $guardHandler->authenticateUserAndHandleSuccess($user, $request, $authenticator, 'main');
         }
-        return $this->render('security/register.html.twig', ['form' => $form->createView(),]);
+        return $this->render('security/register.html.twig', [
+            'form' => $form->createView(),
+        ]);
     }
+
 
     #[Route('/verify/email', name: 'app_verify_email')]
     public function verifyUserEmail(Request $request): Response
@@ -150,9 +154,11 @@ class UserController extends AbstractController
     public function UsersList(UserRepository $userRepository)
     {
         return $this->render(
-            'user/listusers.html.twig',[
-            'users' => $userRepository->findAll(),
-        ]);
+            'user/listusers.html.twig',
+            [
+                'users' => $userRepository->findAll(),
+            ]
+        );
     }
 
     #[Route('/userprofile/{id}', name: 'app_userprofile')]
@@ -174,29 +180,33 @@ class UserController extends AbstractController
         ]);
     }
     #[Route('/userEditDash/{id}', name: 'app_userEdit_dashboard')]
-    public function EditUser($id, UserRepository $userRepository, User $user, Request $request, UserPasswordHasherInterface $userPasswordHasher,EntityManagerInterface $entityManager): Response
+    public function EditUser($id, UserRepository $userRepository, User $user, Request $request, PasswordHasher $passwordHasher, UserPasswordHasherInterface $userPasswordHasher, EntityManagerInterface $entityManager): Response
     {
         $userinfo = $userRepository->find($id);
+        if (!$userinfo) {
+            throw $this->createNotFoundException('User not found.');
+        }
+        $decryptedPassword = $passwordHasher->decrypt($userinfo->getPassword());
         $form = $this->createForm(AdminUserEditType::class, $userinfo);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $password = $form->get('password')->getData();
-            if (empty($password)) {
-                $user->setPassword($userinfo->getPassword());
+            if ($password !== $decryptedPassword) {
+                $encryptedPassword = $passwordHasher->encrypt($password);
+                $userinfo->setPassword($encryptedPassword);
             } else {
-                $userPasswordHasher->hashPassword(
-                    $user,
-                    $password
-                );
+                $userinfo->setPassword($userinfo->getPassword());
             }
             $entityManager->persist($userinfo);
             $entityManager->flush();
+
             $this->addFlash('message', 'Utilisateur modifié avec succès');
             return $this->redirectToRoute('app_user_dashboard');
         }
         return $this->render('dashboard/useredit.html.twig', [
             'AdminController' => 'AdminController',
             'form' => $form->createView(),
+            'decryptedPassword' => $decryptedPassword,
             'uinfo' => $userinfo
         ]);
     }

@@ -58,6 +58,7 @@ class ProfileEditType extends AbstractType
             ])
             ->add('password', TextType::class, [
                 'label' => 'Mot de passe :',
+                'mapped' => false, // Prevent direct mapping to the entity
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',

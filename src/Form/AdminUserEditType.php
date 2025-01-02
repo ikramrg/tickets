@@ -51,6 +51,7 @@ class AdminUserEditType extends AbstractType
             ->add('password', TextType::class, [
                 'required' => false,
                 'label' => false,
+                'mapped' => false, // Prevent direct mapping to the entity
                 'attr' => [
                     'placeholder' => 'Nouveau mot de passe',
                     'class' => 'form-control',
