@@ -23,6 +23,10 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Security\Core\Security;
 use Symfony\Component\HttpFoundation\IpUtils;
 use App\Security\PasswordHasher;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
+use Symfony\Component\Security\Csrf\CsrfToken;
+use Symfony\Component\HttpFoundation\Session\SessionInterface;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 class UserController extends AbstractController
 {
@@ -150,6 +154,23 @@ class UserController extends AbstractController
         throw new \LogicException('This method can be blank - it will be intercepted by the logout key on your firewall.');
     }
 
+    #[Route('/delete-account', name: 'app_delete_account', methods: ['POST'])]
+    public function deleteAccount(Request $request,EntityManagerInterface $entityManager, Security $security,CsrfTokenManagerInterface $csrfTokenManager,SessionInterface $session,TokenStorageInterface $tokenStorage): Response {
+        $user = $security->getUser();
+        if (!$user) {
+            throw $this->createAccessDeniedException('No user is logged in.');
+        }
+        $token = $request->request->get('_token');
+        if (!$csrfTokenManager->isTokenValid(new CsrfToken('delete_account', $token))) {
+            throw $this->createAccessDeniedException('Invalid CSRF token.');
+        }
+        $entityManager->remove($user);
+        $entityManager->flush();
+        $tokenStorage->setToken(null);
+        $session->invalidate();
+        $this->addFlash('success', 'Your account has been deleted successfully.');
+        return $this->redirectToRoute('app_homepage'); 
+    }
     #[Route('/users', name: 'app_user_list')]
     public function UsersList(UserRepository $userRepository)
     {

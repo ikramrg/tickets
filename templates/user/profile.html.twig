@@ -21,7 +21,8 @@
 										<div class="flex-grow-1 mt-3 mt-sm-5">
 											<div class="d-flex align-items-md-end align-items-sm-start align-items-center justify-content-md-between justify-content-start mx-4 flex-md-row flex-column gap-4">
 												<div class="user-profile-info">
-													<h4>{{app.user.name}} {{app.user.prename}}</h4>
+													<h4>{{app.user.name}}
+														{{app.user.prename}}</h4>
 													<ul class="list-inline mb-0 d-flex align-items-center flex-wrap justify-content-sm-start justify-content-center gap-2">
 														<li class="list-inline-item fw-medium">
 															<i class="bx bx-calendar-alt"></i>
@@ -92,9 +93,10 @@
 									<div class="alert alert-warning">
 										<h6 class="alert-heading fw-bold mb-1">Are you sure you want to delete your account?</h6>
 									</div>
-									<form id="formAccountDeactivation" onsubmit="return false">
+									<form id="formAccountDeactivation" action="{{ path('app_delete_account') }}" method="POST">
+										<input type="hidden" name="_token" value="{{ csrf_token('delete_account') }}">
 										<div class="form-check mb-3">
-											<input class="form-check-input" type="checkbox" name="accountActivation" id="accountActivation">
+											<input class="form-check-input" type="checkbox" name="accountActivation" id="accountActivation" required>
 											<label class="form-check-label" for="accountActivation">I confirm deleting my account</label>
 										</div>
 										<button type="submit" class="btn btn-danger deactivate-account">Delete Account</button>
@@ -108,5 +110,18 @@
 			</div>
 		</div>
 	</div>
-{% endblock %}
+	<script>
+    document.getElementById('formAccountDeactivation').addEventListener('submit', function (event) {
+        const isChecked = document.getElementById('accountActivation').checked;
 
+        if (!isChecked) {
+            event.preventDefault();
+            alert('You must confirm by checking the box before deleting your account.');
+        } else {
+            if (!confirm('Are you absolutely sure you want to delete your account? This action cannot be undone.')) {
+                event.preventDefault();
+            }
+        }
+    });
+</script>
+{% endblock %}
