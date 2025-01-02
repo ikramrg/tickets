@@ -1,118 +1,51 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8"/>
-        <title>Admin | Dashboard</title>
-        <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-        <link rel="stylesheet" href="{{ asset("assets/css/bootstrap.css") }}"/>
-        <link rel="stylesheet" href="{{ asset("assets/css/fonts/css/font-awesome.css") }}"/>
-        <link rel="stylesheet" href="{{ asset("assets/css/main.css") }}"/>
-    </head>
-    <body class="padTop53">
-        <div id="wrap">
-            <div id="top">
-        <nav class="navbar navbar-inverse navbar-fixed-top " style="padding-top: 10px;">
-            <a data-original-title="Show/Hide Menu" data-placement="bottom" data-tooltip="tooltip" class="accordion-toggle btn btn-primary btn-sm visible-xs" data-toggle="collapse" href="#menu" id="menu-toggle">
-                <i class="icon-align-justify"></i>
-            </a>
-            <header class="navbar-header">
-                <a href="index.html" class="navbar-brand">
-                    <img src="{{ asset("assets/imgs/logo.png") }}" alt=""/></a>
-            </header>
-            <ul class="nav navbar-top-links navbar-right">
-                <li class="dropdown">
-                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
-                        <i class="icon-user "></i>&nbsp; <i class="icon-chevron-down "></i>
-                    </a>
-                    <ul class="dropdown-menu dropdown-user">
-                        <li>
-                            <a href="#">
-                                <i class="icon-user"></i> Profile
-                            </a>
-                        </li>
-                        <li class="divider"></li>
-                        <li>
-                            <a href="login.html">
-                                <i class="icon-signout"></i> Logout
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
-        </nav>
-    </div>
-            <div id="left">
-            <div class="media user-media well-small">
-                <a class="user-link" href="#">
-                    <img class="media-object img-thumbnail user-img" alt="User Picture" src="{{ asset("assets/imgs/user.png") }}"/>
-                </a>
-                <br/>
-                <div class="media-body">
-                    <h5 class="media-heading"> Admin</h5>
-                    <ul class="list-unstyled user-info">
-                        <li>
-                            <a class="btn btn-success btn-xs btn-circle" style="width: 10px;height: 12px;"></a> en ligne
+<html lang="en" class="light-style layout-menu-fixed layout-navbar-fixed layout-wide" dir="ltr" data-theme="theme-default" data-assets-path="../assets/" data-template="vertical-menu-template-free">
+	<head>
+		<meta charset="utf-8"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0"/>
+		<title>
+			{% block title %}{% endblock %}
+		</title>
+		<meta name="description" content=""/>
 
-                        </li>
-                    </ul>
-                </div>
-                <br/>
-            </div>
-            <ul id="menu" class="collapse">
-                <li class="panel">
-                    <a href="{{ path("app_trip_index") }}">
-                        <i class="icon-edit"></i> All Trips
-                    </a>
-                </li>
-            </ul>
-            <ul id="menu" class="collapse">
-                    <li class="panel">
-                        <a href="{{ path("app_ticket_index") }}">
-                            <i class="icon-edit"></i> All Tickets
-                        </a>
-                    </li>
-            </ul>
-            <ul id="menu" class="collapse">
-                    <li class="panel">
-                        <a href="{{ path("app_traveler_index") }}">
-                            <i class="icon-edit"></i> All Clients
-                        </a>
-                    </li>
-            </ul>
-            </div>
-            <div id="content">
-                <div class="inner" style="min-height:1200px;">
-                    <div class="row">
-                        <div class="col-lg-12">
-                            {% block pagetitle %}{% endblock %}
-                        </div>
-                    </div>
-                    <hr/>
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <div class="panel panel-default">
-                                <div class="panel-heading">
-                                    {% block tabletitle %}{% endblock %}
-                                </div>
-                                <div class="panel-body">
-                                    <div class="table-responsive">
-                                        <table class="table table-striped table-bordered table-hover" id="dataTables-example">
-                                            {% block body %}Hello Worlds !{% endblock %}
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div id="footer">
-            <p>
-                &copy; <a >Roua Abidi </a> &nbsp;2024 &nbsp;
-            </p>
-        </div>
-        <script src="{{ asset("assets/js/jquery-2.0.3.min.js") }}"></script>
-        <script src="{{ asset("assets/js/bootstrap.min.js") }}"></script>
-    </body>
+		<link rel="icon" type="image/x-icon" href="../assets/img/images/Logo-Cercle.png"/>
+		<link rel="stylesheet" href="../nav/vendor/libs/nouislider/nouislider.css"/>
+		<link rel="stylesheet" href="../nav/vendor/libs/swiper/swiper.css"/>
+		<link rel="stylesheet" href="../nav/vendor/css/pages/front-page-landing.css"/>
+  		<link rel="stylesheet" href="../nav/vendor/css/pages/front-page.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+		<script src="../nav/vendor/js/template-customizer.js"></script>
+		<script src="../nav/js/front-config.js"></script>
+
+		<link rel="preconnect" href="https://fonts.googleapis.com"/>
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+		<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet"/>
+		<link rel="stylesheet" href="../assets/vendor/fonts/boxicons.css"/>
+		<link rel="stylesheet" href="../assets/vendor/css/core.css" class="template-customizer-core-css"/>
+		<link rel="stylesheet" href="../assets/vendor/css/theme-default.css" class="template-customizer-theme-css"/>
+		<link rel="stylesheet" href="../assets/css/demo.css"/>
+		<link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css"/>
+		<script src="../assets/vendor/js/helpers.js"></script>
+		<script src="../assets/js/config.js"></script>
+	</head>
+
+	<body>
+		<script src="../nav/vendor/js/mega-dropdown.js"></script>
+		<script src="../nav/vendor/js/dropdown-hover.js"></script>
+		{% include 'navbar2.html.twig' %}
+		{% block content %}{% endblock %}
+		{% block main %}{% endblock %}
+		<script src="../nav/vendor/libs/nouislider/nouislider.js"></script>
+		<script src="../nav/vendor/libs/swiper/swiper.js"></script>
+		<script src="../nav/js/front-main.js"></script>
+		<script src="../nav/js/front-page-landing.js"></script>
+		<script src="../assets/vendor/libs/jquery/jquery.js"></script>
+		<script src="../assets/vendor/libs/popper/popper.js"></script>
+		<script src="../assets/vendor/js/bootstrap.js"></script>
+		<script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+		<script src="../assets/vendor/js/menu.js"></script>
+		<script src="../assets/js/main.js"></script>
+		<script async defer src="https://buttons.github.io/buttons.js"></script>
+	
+	</body>
 </html>
