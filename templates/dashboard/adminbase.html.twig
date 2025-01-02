@@ -54,16 +54,16 @@
 								<div data-i18n="Analytics">Utilisateurs</div>
 							</a>
 						</li>
-						<li class="menu-item {{ app.request.attributes.get('_route') == 'app_event_index' or app.request.attributes.get('_route') == 'app_event_new' or app.request.attributes.get('_route') == 'app_reservation_index' or app.request.attributes.get('_route') == 'app_event_show' ? 'active' }}">
-							<a href="{# {{path('app_event_index')}} #}" class="menu-link">
-								<i class="menu-icon tf-icons bx bx-home-circle"></i>
-								<div data-i18n="Analytics">Voyages</div>
+						<li class="menu-item {{ app.request.attributes.get('_route') == 'app_ticket_index' or app.request.attributes.get('_route') == 'app_ticket_index' or app.request.attributes.get('_route') == 'app_ticket_edit' or app.request.attributes.get('_route') == 'app_ticket_show' ? 'active' }}">
+							<a href="{{path('app_ticket_index')}}" class="menu-link">
+								<i class="menu-icon tf-icons bx bx-credit-card-front"></i>
+								<div data-i18n="Analytics">Tickets</div>
 							</a>
 						</li>
-						<li class="menu-item {{ app.request.attributes.get('_route') == 'app_item_index'  ? 'active' }}">
-							<a href="{# {{path('app_item_index')}} #}" class="menu-link">
-								<i class="menu-icon tf-icons bx bx-store-alt"></i>
-								<div data-i18n="Analytics">Réservations</div>
+						<li class="menu-item {{ app.request.attributes.get('_route') == 'app_trip_index' or app.request.attributes.get('_route') == 'app_trip_index' or app.request.attributes.get('_route') == 'app_trip_edit' or app.request.attributes.get('_route') == 'app_trip_show' ? 'active' }}">
+							<a href="{{path('app_trip_index')}}" class="menu-link">
+								<i class="menu-icon tf-icons bx bxs-plane-alt"></i>
+								<div data-i18n="Analytics">Trip</div>
 							</a>
 						</li>
 					</ul>

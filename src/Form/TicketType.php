@@ -3,7 +3,7 @@
 namespace App\Form;
 
 use App\Entity\Ticket;
-use App\Entity\Traveler;
+use App\Entity\User;
 use App\Entity\Trip;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
@@ -21,8 +21,8 @@ class TicketType extends AbstractType
                 'class' => Trip::class,
                 'choice_label' => 'destination',
             ])
-            ->add('traveler', EntityType::class, [
-                'class' => Traveler::class,
+            ->add('user', EntityType::class, [
+                'class' => User::class,
                 'choice_label' => 'name',
             ])
         ;

@@ -26,7 +26,7 @@ class Ticket
 
     #[ORM\ManyToOne(inversedBy: 'tickets')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Traveler $traveler = null;
+    private ?User $user = null;
 
     public function getId(): ?int
     {
@@ -69,14 +69,14 @@ class Ticket
         return $this;
     }
 
-    public function getTraveler(): ?Traveler
+    public function getUser(): ?User
     {
-        return $this->traveler;
+        return $this->user;
     }
 
-    public function setTraveler(?Traveler $traveler): static
+    public function setUser(?User $user): static
     {
-        $this->traveler = $traveler;
+        $this->user = $user;
 
         return $this;
     }
