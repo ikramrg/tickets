@@ -56,10 +56,14 @@
                                     <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" style="width: 190px;" aria-label="Email: activate to sort column ascending">Number</th>
                                     <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" style="width: 106px;" aria-label="Salary: activate to sort column ascending">Price</th>
                                     <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" style="width: 144px;" aria-label="Status: activate to sort column ascending">User</th>
+                                    {% if is_granted('ROLE_ADMIN') %}
                                     <th class="sorting_disabled" rowspan="1" colspan="1" style="width: 87px;" aria-label="Actions">Actions</th>
+                                    	{% endif %}
+
                                 </tr>
                                 </thead>
                                 <tbody>
+            
                                 {% for ticket in tickets %}
                                     <tr class="odd">
                                         <td class="  control" tabindex="0" style="display: none;"></td>
@@ -68,12 +72,15 @@
                                         <td>{{ ticket.price }}</td>
                                         <td>{{ ticket.User.name }} {{ ticket.User.prename }}</td>
                                         <td>
+                                          	{% if is_granted('ROLE_ADMIN') %}
                                             <a href="{{ path('app_ticket_show', {'id': ticket.id}) }}" class="btn btn-sm btn-icon item-edit">
                                                 <i class='bx bx-show'></i>
                                             </a>
+                                          
                                             <a href="{{ path('app_ticket_edit', {'id': ticket.id}) }}" class="btn btn-sm btn-icon item-edit">
                                                 <i class="bx bxs-edit"></i>
                                             </a>
+                                            		{% endif %}
                                         </td>
                                     </tr>
                                 {% endfor %}
